@@ -1,18 +1,20 @@
 .tabbed-editor > .tab-header-area > .tab-header-background {
-    -fx-background-color: hsb(0, 0%, 50%);
+    -fx-background-color: bj-window;
 }
 
 .tabbed-editor > .tab-header-area .tab {
-    -fx-border-width: 0 0 2 0;
-    -fx-border-color: hsb(0, 0%, 30%);
+    -fx-border-color: transparent;
+    -fx-background-color: bj-chrome;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8 8 0 0;
 }
 .tabbed-editor > .tab-header-area .bj-tab-error .tab-label {
     -fx-border-width : 0 0 2 0;
-    -fx-border-color: red;
+    -fx-border-color: bj-error;
 }
 .tabbed-editor > .tab-header-area .moe-tab:selected {
     /* Remove border at bottom of tab when selected: */
-    -fx-background-color: rgb(225, 225, 225) !important;
+    -fx-background-color: bj-surface !important;
     -fx-border-color: transparent !important;
 }
 .tabbed-editor > .tab-header-area  {
@@ -20,5 +22,5 @@
 }
 
 .tabbed-editor .tab-close-button:hover {
-    -fx-background-color: darkred;
+    -fx-background-color: bj-error;
 }

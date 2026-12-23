@@ -593,7 +593,7 @@ public class TestBasicEditorDisplay extends FXTest
         // Check initial scopes:
         checkScopes(6, scope(Color.GREEN, between(0, 2), between(780, 800)));
         checkScopes((int)y, 
-            scope(Color.GREEN, between(0, 2), between(36, 40)),
+            scope(Color.GREEN, between(0, 2), beforeStrip(36, 40)),
             scope(Color.YELLOW, between(36, 40), between(75, 80))
         );
         for (int i = 0; i < 10; i++)
@@ -605,7 +605,7 @@ public class TestBasicEditorDisplay extends FXTest
             checkScopes(6, scope(Color.GREEN, between(0, 2), between(780, 800)));
             y = fx(() -> flowEditorPane.sceneToLocal(caret.localToScene(caret.getBoundsInLocal())).getCenterY());
             checkScopes((int) y,
-                scope(Color.GREEN, between(0, 2), between(36, 40)),
+                scope(Color.GREEN, between(0, 2), beforeStrip(36, 40)),
                 scope(Color.YELLOW, between(36, 40), between(75, 80))
             );
         }
@@ -616,11 +616,11 @@ public class TestBasicEditorDisplay extends FXTest
         y = fx(() -> flowEditorPane.sceneToLocal(caret.localToScene(caret.getBoundsInLocal())).getCenterY());
         // Now, the top should have scrolled off, so should be nested scopes at top:
         checkScopes((int) 6,
-            scope(Color.GREEN, between(0, 2), between(36, 40)),
+            scope(Color.GREEN, between(0, 2), beforeStrip(36, 40)),
             scope(Color.YELLOW, between(36, 40), between(75, 80))
         );
         checkScopes((int) y,
-            scope(Color.GREEN, between(0, 2), between(36, 40)),
+            scope(Color.GREEN, between(0, 2), beforeStrip(36, 40)),
             scope(Color.YELLOW, between(36, 40), between(75, 80))
         );
 
@@ -640,7 +640,7 @@ public class TestBasicEditorDisplay extends FXTest
             if (y < editorSnapshot(false).getHeight())
             {
                 checkScopes((int) y,
-                        scope(Color.GREEN, between(0, 2), between(36, 40)),
+                        scope(Color.GREEN, between(0, 2), beforeStrip(36, 40)),
                         scope(Color.YELLOW, between(36, 40), between(75, 80))
                 );
             }
@@ -700,11 +700,11 @@ public class TestBasicEditorDisplay extends FXTest
         // Check initial scopes:
         checkScopes(6, scope(Color.GREEN, between(0, 2), between(780, 800)));
         checkScopes((int) methodHeaderY,
-                scope(Color.GREEN, between(0, 2), between(35, 40)),
+                scope(Color.GREEN, between(0, 2), beforeStrip(35, 40)),
                 scope(Color.YELLOW, between(35, 40), between(780, 800))
         );
         checkScopes((int) y,
-            scope(Color.GREEN, between(0, 2), between(35, 40)),
+            scope(Color.GREEN, between(0, 2), beforeStrip(35, 40)),
             scope(Color.YELLOW, between(35, 40), between(75, 80))
         );
         push(KeyCode.ENTER);
@@ -718,7 +718,7 @@ public class TestBasicEditorDisplay extends FXTest
         // Check scopes got pushed to delete:
         checkScopes(6, scope(Color.GREEN, between(0, 2), between(780, 800)));
         checkScopes((int) methodHeaderY,
-            scope(Color.GREEN, between(0, 2), between(35, 40)),
+            scope(Color.GREEN, between(0, 2), beforeStrip(35, 40)),
             scope(Color.YELLOW, between(35, 40), between(780, 800))
         );
         checkScopes((int)y,
@@ -731,7 +731,7 @@ public class TestBasicEditorDisplay extends FXTest
         // Check scopes back to same as initial:
         checkScopes(6, scope(Color.GREEN, between(0, 2), between(780, 800)));
         checkScopes((int) y,
-                scope(Color.GREEN, between(0, 2), between(35, 40)),
+                scope(Color.GREEN, between(0, 2), beforeStrip(35, 40)),
                 scope(Color.YELLOW, between(35, 40), between(75, 80))
         );
     }
@@ -782,16 +782,17 @@ public class TestBasicEditorDisplay extends FXTest
         // Check initial scopes:
         checkScopes(6, scope(Color.GREEN, between(0, 2), between(780, 800)));
         checkScopes((int) methodHeaderY,
-                scope(Color.GREEN, between(0, 2), between(35, 40)),
+                scope(Color.GREEN, between(0, 2), beforeStrip(35, 40)),
                 scope(Color.YELLOW, between(35, 40), between(780, 800))
         );
         checkScopes((int) methodInnerY,
-                scope(Color.GREEN, between(0, 2), between(35, 40)),
+                scope(Color.GREEN, between(0, 2), beforeStrip(35, 40)),
                 scope(Color.YELLOW, between(35, 40), between(75, 80))
         );
         checkScopes((int) y,
-                scope(Color.GREEN, between(0, 2), between(35, 40)),
-                scope(Color.YELLOW, between(35, 40), between(75, 80))
+                scope(Color.GREEN, between(0, 2), beforeStrip(35, 40)),
+                // Followed by the strip of the if statement:
+                scope(Color.YELLOW, between(35, 40), beforeStrip(75, 80))
         );
         push(KeyCode.ENTER);
         push(KeyCode.HOME);
@@ -804,11 +805,11 @@ public class TestBasicEditorDisplay extends FXTest
         // Check scopes got pushed left:
         checkScopes(6, scope(Color.GREEN, between(0, 2), between(780, 800)));
         checkScopes((int) methodHeaderY,
-                scope(Color.GREEN, between(0, 2), between(35, 40)),
+                scope(Color.GREEN, between(0, 2), beforeStrip(35, 40)),
                 scope(Color.YELLOW, between(35, 40), between(780, 800))
         );
         checkScopes((int) methodInnerY,
-                scope(Color.GREEN, between(0, 2), between(35, 40)),
+                scope(Color.GREEN, between(0, 2), beforeStrip(35, 40)),
                 scope(Color.YELLOW, between(35, 40), between(75, 80))
         );
         checkScopes((int)y,
@@ -821,12 +822,13 @@ public class TestBasicEditorDisplay extends FXTest
         // Check scopes back to same as initial:
         checkScopes(6, scope(Color.GREEN, between(0, 2), between(780, 800)));
         checkScopes((int) methodInnerY,
-                scope(Color.GREEN, between(0, 2), between(35, 40)),
+                scope(Color.GREEN, between(0, 2), beforeStrip(35, 40)),
                 scope(Color.YELLOW, between(35, 40), between(75, 80))
         );
         checkScopes((int) y,
-                scope(Color.GREEN, between(0, 2), between(35, 40)),
-                scope(Color.YELLOW, between(35, 40), between(75, 80))
+                scope(Color.GREEN, between(0, 2), beforeStrip(35, 40)),
+                // Followed by the strip of the if statement:
+                scope(Color.YELLOW, between(35, 40), beforeStrip(75, 80))
         );
     }
 
@@ -883,7 +885,7 @@ public class TestBasicEditorDisplay extends FXTest
             // Check scopes:
             checkScopes(6, scope(Color.GREEN, between(0, 2), between(780, 800)));
             checkScopes((int) mainY,
-                scope(Color.GREEN, between(0, 2), between(35, 40)),
+                scope(Color.GREEN, between(0, 2), beforeStrip(35, 40)),
                 scope(Color.YELLOW, between(35, 40), between(75, 80))
             );
             checkScopes((int) gapY,
@@ -891,7 +893,7 @@ public class TestBasicEditorDisplay extends FXTest
                 scope(Color.GREEN, between(780, 800), between(780, 800))
             );
             checkScopes((int) methodAfterY,
-                scope(Color.GREEN, between(0, 2), between(35, 40)),
+                scope(Color.GREEN, between(0, 2), beforeStrip(35, 40)),
                 scope(Color.YELLOW, between(35, 40), between(75, 80))
             );
             // Add and remove lines:
@@ -928,6 +930,12 @@ public class TestBasicEditorDisplay extends FXTest
     private static Matcher<Integer> between(int low, int high)
     {
         return Matchers.both(Matchers.greaterThanOrEqualTo(low)).and(Matchers.lessThanOrEqualTo(high));
+    }
+
+    // The coloured strip on the left-hand side of methods, etc, covers the last 4 pixels of the surrounding scope:
+    private static Matcher<Integer> beforeStrip(int low, int high)
+    {
+        return between(low - 4, high - 4);
     }
 
     private boolean isGrey(Color c)

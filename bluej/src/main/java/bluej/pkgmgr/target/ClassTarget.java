@@ -212,10 +212,11 @@ public class ClassTarget extends DependentTarget
     // How far between rows of stripes:
     private static final int RED_STRIPE_SEPARATION = 16;
     private static final int STRIPE_THICKNESS = 3;
+    // The class diagram in Greenfoot keeps its own colours:
     @OnThread(Tag.FX)
-    private static final Color RED_STRIPE = Color.rgb(170, 80, 60);
+    private static final Color GREENFOOT_RED_STRIPE = Color.rgb(170, 80, 60);
     @OnThread(Tag.FX)
-    private static final Color GREY_STRIPE = Color.rgb(158, 139, 116);
+    private static final Color GREENFOOT_GREY_STRIPE = Color.rgb(158, 139, 116);
     private boolean showingInterface;
     private boolean drawingExtends = false;
     private final Label nameLabel;
@@ -2531,8 +2532,9 @@ public class ClassTarget extends DependentTarget
         // Grey stripes
         if (greyStripeImage == null)
         {
+            Color color = Config.isGreenfoot() ? GREENFOOT_GREY_STRIPE : ThemeColors.get("bj-stripe-uncompiled");
             greyStripeImage = JavaFXUtil.createImage(size, size, gImage -> {
-                JavaFXUtil.stripeRect(gImage, 0, 0, size, size, GREY_STRIPE_SEPARATION - STRIPE_THICKNESS, STRIPE_THICKNESS, false, GREY_STRIPE);
+                JavaFXUtil.stripeRect(gImage, 0, 0, size, size, GREY_STRIPE_SEPARATION - STRIPE_THICKNESS, STRIPE_THICKNESS, false, color);
             });
         }
         return new ImagePattern(greyStripeImage, 0, 0, size, size, false);
@@ -2548,9 +2550,10 @@ public class ClassTarget extends DependentTarget
         int size = RED_STRIPE_SEPARATION * 10;
         if (redStripeImage == null)
         {
+            Color color = Config.isGreenfoot() ? GREENFOOT_RED_STRIPE : ThemeColors.get("bj-stripe-error");
             redStripeImage = JavaFXUtil.createImage((int)size, (int)size, gImage -> {
-                JavaFXUtil.stripeRect(gImage, 0, 0, size, size, RED_STRIPE_SEPARATION - STRIPE_THICKNESS, STRIPE_THICKNESS, false, RED_STRIPE);
-                JavaFXUtil.stripeRect(gImage, 0, 0, size, size, RED_STRIPE_SEPARATION - STRIPE_THICKNESS, STRIPE_THICKNESS, true, RED_STRIPE);
+                JavaFXUtil.stripeRect(gImage, 0, 0, size, size, RED_STRIPE_SEPARATION - STRIPE_THICKNESS, STRIPE_THICKNESS, false, color);
+                JavaFXUtil.stripeRect(gImage, 0, 0, size, size, RED_STRIPE_SEPARATION - STRIPE_THICKNESS, STRIPE_THICKNESS, true, color);
             });
         }
         return new ImagePattern(redStripeImage, 0, 0, size, size, false);

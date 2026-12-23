@@ -1,6 +1,6 @@
 .moe-top-bar {
     -fx-padding: 0.75em 1em 0.75em 1em;
-    -fx-background-color: hsb(0, 0%, 50%), rgb(225, 225, 225);
+    -fx-background-color: bj-chrome, bj-surface;
     -fx-background-insets: 0 0 0 0, 0 0 1 0;
 }
 .moe-top-bar-buttons {
@@ -12,7 +12,7 @@
     -fx-label-padding: 0 0.3em 0 0.3em;
 }
 .moe-bottom-bar {
-    -fx-background-color: hsb(0, 0%, 50%), rgb(225, 225, 225);
+    -fx-background-color: bj-chrome, bj-surface;
     -fx-background-insets: 0 0 0 0, 1 0 0 0;
 }
 .moe-bottom-status-row {
@@ -20,7 +20,7 @@
 }
 .moe-status-label-wrapper {
     -fx-border-style: solid inside;
-    -fx-border-color: hsb(0, 0%, 70%);
+    -fx-border-color: bj-chrome;
     -fx-border-width: 0 0 0 1;
 }
 .moe-status-label-wrapper:bj-status-error {
@@ -29,7 +29,7 @@
 .moe-status-label-wrapper .label {
     -fx-font-family: "Source Sans Pro";
     -fx-font-style: italic;
-    -fx-text-fill: hsb(0, 0%, 70%);
+    -fx-text-fill: bj-text-muted;
     -fx-label-padding: 0 8 0 8;
     -fx-text-alignment: center;
 
@@ -38,20 +38,20 @@
 }
 .moe-status-label-wrapper .error-count-label {
     -fx-font-style: normal;
-    -fx-text-fill: hsb(5, 43%, 66%);
+    -fx-text-fill: bj-error;
     -fx-underline: true;
 }
 .moe-info {
     -fx-font-family: "Source Sans Pro";
 }
 .moe-info-text {
-    -fx-fill: hsb(0, 0%, 40%);
+    -fx-fill: bj-text-muted;
 }
 
 .moe-find-panel {
     -fx-padding: 0.5em 1em 0.5em 1em;
     -fx-border-style: solid inside;
-    -fx-border-color: hsb(0, 0%, 70%);
+    -fx-border-color: bj-chrome;
     -fx-border-width: 0 0 1 0;
     -fx-border-insets: 0 5 0 5;
 }

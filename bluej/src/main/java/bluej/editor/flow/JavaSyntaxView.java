@@ -88,6 +88,7 @@ public class JavaSyntaxView implements ReparseableDocument, LineDisplayListener
     private static final int LEFT_INNER_SCOPE_MARGIN = 0;
     private static final int LEFT_OUTER_SCOPE_MARGIN = 0;
     private static final int RIGHT_SCOPE_MARGIN = 4;
+    private static final int COLOR_STRIP_WIDTH = 4;
     private static final int CURVED_CORNER_SIZE = 4;
     private static final int PARAGRAPH_MARGIN = 0; //24;
 
@@ -183,6 +184,8 @@ public class JavaSyntaxView implements ReparseableDocument, LineDisplayListener
     private final Map<Integer, List<SingleNestedScope>> pendingScopeBackgrounds = new HashMap<>();
 
     private final Map<Integer, List<StyledSegment>> styledLines = new HashMap<>();
+    // The conditions in the current document content, or null if they need to be determined again.
+    private List<ConditionFinder.Range> conditions = null;
 
     private final LiveScopeBackgrounds scopeBackgrounds; 
 
@@ -345,7 +348,8 @@ public class JavaSyntaxView implements ReparseableDocument, LineDisplayListener
         if (this.display != null)
         {
             this.display.addLineDisplayListener(this);
-            this.display.setLineStyler(this::getTokenStylesFor);
+            this.display.setLineStyler(this::getLineForDisplay);
+            document.addListener(false, (origStartIncl, replaced, replacement, linesRemoved, linesAdded) -> conditions = null);
             JavaFXUtil.addChangeListenerPlatform(this.display.widthProperty(), w -> JavaFXUtil.runAfter(Duration.millis(500), () -> {
                 recalculateAllScopes();
                 applyPendingScopeBackgrounds();
@@ -514,6 +518,24 @@ public class JavaSyntaxView implements ReparseableDocument, LineDisplayListener
         }
         styledLines.put(lineIndex, lineStyle);
         return lineStyle;
+    }
+
+    /**
+     * Gets the styled segments for a line, including the marks for the conditions of if, while, etc.
+     */
+    private List<StyledSegment> getLineForDisplay(int lineIndex, CharSequence lineContent)
+    {
+        List<StyledSegment> segments = getTokenStylesFor(lineIndex, lineContent);
+        // Conditions are only marked in Java code, and only on screen:
+        if (!syntaxHighlighting.get() || rootNode == null || !rootNode.hasJavaConditions() || display.isPrinting())
+        {
+            return segments;
+        }
+        if (conditions == null)
+        {
+            conditions = ConditionFinder.find(document.getFullContent());
+        }
+        return ConditionFinder.markConditions(segments, document.getLineStart(lineIndex), conditions);
     }
 
     private CharSequence asCharSequence(List<StyledSegment> styledSegments)
@@ -2081,6 +2103,15 @@ public class JavaSyntaxView implements ReparseableDocument, LineDisplayListener
         applyPendingScopeBackgrounds();
     }
 
+    /**
+     * Whether the scope for the given node has a thick coloured edge on its left-hand side.
+     * That is the case for methods, loops, selections, etc, but not for classes.
+     */
+    private static boolean hasColorStrip(ParsedNode node)
+    {
+        return !node.isInner() && node.getNodeType() != ParsedNode.NODETYPE_TYPEDEF;
+    }
+
     private void applyPendingScopeBackgrounds()
     {
         pendingScopeBackgrounds.forEach((line, info) -> {
@@ -2111,7 +2142,14 @@ public class JavaSyntaxView implements ReparseableDocument, LineDisplayListener
                 {
                     bodyInsets = new Insets(0, 1, 0, 1);
                 }
-                BackgroundItem rectangle = new BackgroundItem(nestedScope.lhs, nestedScope.rhs - nestedScope.lhs,
+                int lhs = nestedScope.lhs;
+                if (hasColorStrip(nestedScope.lhsFrom))
+                {
+                    // The strip goes to the left of the code, if there is enough space:
+                    lhs = Math.max(0, lhs - COLOR_STRIP_WIDTH);
+                    bodyInsets = new Insets(bodyInsets.getTop(), bodyInsets.getRight(), bodyInsets.getBottom(), COLOR_STRIP_WIDTH);
+                }
+                BackgroundItem rectangle = new BackgroundItem(lhs, nestedScope.rhs - lhs,
                     new BackgroundFill(nestedScope.edgeColor, radii, null),
                     new BackgroundFill(nestedScope.fillColor, radii, bodyInsets)
                 );

@@ -1739,6 +1739,7 @@ public final class Config
     @OnThread(Tag.FX)
     public static void addEditorStylesheets(Scene scene)
     {
+        addThemeStylesheets(scene.getStylesheets());
         String[] stylesheetStems = new String[] {
                 "frame-style",
                 "editor-banners",
@@ -1766,30 +1767,35 @@ public final class Config
     @OnThread(Tag.FX)
     public static void addInspectorStylesheets(Scene scene)
     {
+        addThemeStylesheets(scene.getStylesheets());
         addStylesheet(scene.getStylesheets(), "inspectors");
     }
 
     @OnThread(Tag.FX)
     public static void addPopupStylesheets(Parent root)
     {
+        addStylesheet(root.getStylesheets(), "theme");
         addStylesheet(root.getStylesheets(), "popup");
     }
 
     @OnThread(Tag.FX)
     public static void addTestsStylesheets(Scene scene)
     {
+        addThemeStylesheets(scene.getStylesheets());
         addStylesheet(scene.getStylesheets(), "tests");
     }
 
     @OnThread(Tag.FX)
     public static void addTerminalStylesheets(Scene scene)
     {
+        addThemeStylesheets(scene.getStylesheets());
         addStylesheet(scene.getStylesheets(), "terminal");
     }
 
     @OnThread(Tag.FX)
     public static void addDebuggerStylesheets(Scene scene)
     {
+        addThemeStylesheets(scene.getStylesheets());
         addStylesheet(scene.getStylesheets(), "debugger");
         addStylesheet(scene.getStylesheets(), "shared");
     }
@@ -1798,6 +1804,15 @@ public final class Config
     @OnThread(Tag.FX)
     public static void addPMFStylesheets(Scene scene)
     {
+        if (isGreenfoot())
+        {
+            // The main window of Greenfoot has its own look; it only needs the named colours:
+            addStylesheet(scene.getStylesheets(), "theme");
+        }
+        else
+        {
+            addThemeStylesheets(scene.getStylesheets());
+        }
         addStylesheet(scene.getStylesheets(), "pkgmgrframe");
     }
 
@@ -1808,12 +1823,34 @@ public final class Config
     }
 
 
+    /**
+     * Adds the named colours and the look of the standard controls.  These must come
+     * before the window-specific stylesheets, so that those can override them.
+     */
+    @OnThread(Tag.FX)
+    private static void addThemeStylesheets(ObservableList<String> sheetList)
+    {
+        addStylesheet(sheetList, "theme");
+        addStylesheet(sheetList, "controls");
+    }
+
+    /**
+     * Gets the file for one of our stylesheets.
+     *
+     * @param stem The file name without the ".css" extension
+     */
+    @OnThread(Tag.FX)
+    public static File getStylesheetFile(String stem)
+    {
+        return new File(bluejLibDir + "/stylesheets", stem + ".css");
+    }
+
     @OnThread(Tag.FX)
     private static void addStylesheet(ObservableList<String> sheetList, String stem)
     {
         try
         {
-            sheetList.add(new File(bluejLibDir + "/stylesheets", stem + ".css").toURI().toURL().toString());
+            sheetList.add(getStylesheetFile(stem).toURI().toURL().toString());
         }
         catch (MalformedURLException e)
         {
@@ -1824,6 +1861,7 @@ public final class Config
     @OnThread(Tag.FX)
     public static void addDialogStylesheets(Pane dialogPane)
     {
+        addThemeStylesheets(dialogPane.getStylesheets());
         addStylesheet(dialogPane.getStylesheets(), "dialogs");
         addJavaColorsStylesheet(dialogPane.getStylesheets());
     }

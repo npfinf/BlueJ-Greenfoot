@@ -6,19 +6,19 @@
    -fx-background-color: transparent;
 }
 .catalogue-background, .catalogue {
-   -fx-background-color: hsb(103, 3%, 91%); /*linear-gradient(to right, hsb(103, 1%, 91%) 0%, hsb(103, 0%, 91%) 100%); */
+   -fx-background-color: bj-window;
 }
 .catalogue-background .label {
-   -fx-text-fill: hsb(103, 10%, 70%);
+   -fx-text-fill: bj-text-muted;
    -fx-text-overrun: clip;
    -fx-font-size: 25px;
    -fx-label-padding: 0 5 0 0;
 }
 .catalogue-collapse {
-   -fx-background-color: hsb(103, 3%, 91%);
+   -fx-background-color: bj-window;
 }
 .catalogue-collapse > .triangle-arrow {
-   -fx-fill: darkgray;
+   -fx-fill: bj-icon;
    -fx-cursor: hand;
 }
 .catalogue-collapse:bj-hover-long {
@@ -26,7 +26,7 @@
    -fx-cursor: hand;
 }
 .triangle-arrow:hover {
-    -fx-fill: derive(darkgray, 20%);
+    -fx-fill: bj-accent;
 }
 
 .catalogue-item {
@@ -35,12 +35,12 @@
 
 .catalogue-item:bj-catalogue-clickable, .catalogue-item:bj-catalogue-special {
    -fx-border-width: 1;
-   -fx-border-color: transparent transparent hsb(0, 0%, 70%) transparent;
+   -fx-border-color: transparent transparent bj-line transparent;
 }
 
 .catalogue-item:bj-catalogue-header {
    -fx-border-width: 2;
-   -fx-border-color: transparent transparent hsb(0, 0%, 70%) transparent;
+   -fx-border-color: transparent transparent bj-line transparent;
 }
 
 .catalogue-item:bj-catalogue-clickable {
@@ -58,7 +58,7 @@
 }
 
 .catalogue-key {
-   -fx-border-color: black;
+   -fx-border-color: bj-control-border;
    -fx-border-radius: 5;
    -fx-background-radius: 5;
    -fx-background-color: white;
@@ -88,5 +88,5 @@
 
 .catalogue-scroll-collapsible {
    -fx-border-width: 0 0 0 1;
-   -fx-border-color: hsb(0, 0%, 70%);
+   -fx-border-color: bj-line;
 }

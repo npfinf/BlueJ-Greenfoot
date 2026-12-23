@@ -412,7 +412,7 @@ public abstract class BaseEditorPane extends Region
                     return;
                 }
 
-                caretShape.getElements().setAll(line.textLine.caretShape(getCaretEditorPosition().getColumn(), true));
+                caretShape.getElements().setAll(line.textLine.getCaretShape(getCaretEditorPosition().getColumn()));
                 caretShape.layoutXProperty().bind(line.layoutXProperty());
                 if (ensureCaretVisible)
                 {

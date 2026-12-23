@@ -75,6 +75,9 @@ class StructuredSlotField implements StructuredSlotComponent
      */
     private final InfixStructured parent;
 
+    /** Whether the prompt text describes the content of the whole slot */
+    private boolean wholeSlotPrompt = false;
+
     /**
      * Creates an StructuredSlotField with the given parent and content
      * @param parent Parent of this field
@@ -128,6 +131,7 @@ class StructuredSlotField implements StructuredSlotComponent
                     String newValue)
             {
                 shrinkGrow.run();
+                updateMissing();
                 if (!stringLiteral)
                 {
                     updateBreaks();
@@ -345,6 +349,25 @@ class StructuredSlotField implements StructuredSlotComponent
     public void setPromptText(String s)
     {
         field.setPromptText(s);        
+    }
+
+    /**
+     * Sets the prompt text for the case where this is the only field in the whole slot.
+     * While the slot is blank, the field has the pseudo-class "bj-missing",
+     * so that CSS can point out that the user has to fill something in.
+     *
+     * @param s The prompt text; empty if this is not the only field in the slot (any more).
+     */
+    public void setWholeSlotPromptText(String s)
+    {
+        wholeSlotPrompt = !s.isEmpty();
+        field.setPromptText(s);
+        updateMissing();
+    }
+
+    private void updateMissing()
+    {
+        JavaFXUtil.setPseudoclass("bj-missing", wholeSlotPrompt && field.getText().isEmpty(), field);
     }
 
     @Override

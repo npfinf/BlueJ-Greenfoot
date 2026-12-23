@@ -1,15 +1,16 @@
 .root {
-    class-target: rgb(239, 204, 149);
-    test-target: rgb(166, 191, 137);
-    css-target: rgb(197, 205, 206);
-    text-target: rgb(197, 205, 206);
-    externalfile-target: rgb(156, 220, 240);
-    window-background: rgb(229, 229, 229);
-    class-diagram: rgb(249,247,242);
-    object-bench: rgb(239,237,232);
-    codepad: rgb(239,237,232);
-    codepad-input: rgb(249,247,242);
-    pane-border-color: gray;
+    class-target: bj-class-fill;
+    test-target: bj-test-fill;
+    css-target: bj-file-fill;
+    text-target: bj-file-fill;
+    externalfile-target: bj-external-fill;
+    window-background: bj-window;
+    class-diagram: bj-surface;
+    object-bench: bj-surface;
+    codepad: bj-surface;
+    codepad-input: bj-surface-dim;
+    pane-border-color: bj-line;
+    action-inbuilt-text: bj-text;
 }
 
 .pmf-root {
@@ -30,26 +31,26 @@
 .pmf-central-pane {
     -fx-border-width: 1;
     -fx-border-color: pane-border-color;
-    -fx-border-radius: 5px;
+    -fx-border-radius: 12px;
 }
 .pmf-central-pane > .scroll-pane, .pmf-central-pane > .scroll-pane > .viewport {
-    -fx-background-radius: 5px;
+    -fx-background-radius: 12px;
 }
 .pmf-empty-project-msg {
-    -fx-text-fill: gray;
+    -fx-text-fill: bj-text-muted;
     -fx-font-size: 14pt;
 }
 .pmf-no-classes-msg {
-    -fx-text-fill: gray;
+    -fx-text-fill: bj-text-muted;
     -fx-font-size: 14pt;
 }
 
 .triangle-arrow {
     -fx-cursor: hand;
-    -fx-fill: darkgray;
+    -fx-fill: bj-icon;
 }
 .triangle-arrow:hover {
-    -fx-fill: derive(darkgray, 20%);
+    -fx-fill: bj-accent;
 }
 .pmf-triangle-foldout-wrapper:bj-hover-long {
     -fx-background-color: white;
@@ -70,7 +71,7 @@
     -fx-max-width: 130px;
 }
 .pmf-tools .button {
-    -fx-padding: 0.333333em;
+    -fx-padding: 0.35em 0.333333em 0.35em 0.333333em;
     -fx-max-width: 9999;
 }
 .pmf-tools > .titled-pane > .content > * {
@@ -86,7 +87,7 @@
 }
 .pmf-tools-test > .title > .text, .pmf-tools-team > .title > .text {
     /* Despite JavaFX documentation, we must use -fx-fill not -fx-text-fill: */
-    -fx-fill: gray;
+    -fx-fill: bj-text-muted;
     -fx-font-weight: bold;
 }
 .pmf-tools-test > .content, .pmf-tools-team > .content {
@@ -104,12 +105,12 @@
 .machine-icon-bar-holder {
     -fx-border-width: 1;
     -fx-border-style: solid inside;
-    -fx-border-color: rgb(190, 190, 190);
+    -fx-border-color: bj-control-border;
     -fx-border-radius: 4;
 }
 .machine-icon-bar:bj-active {
-    -fx-stroke: lightgray;
-    -fx-fill: navy;
+    -fx-stroke: bj-control-border;
+    -fx-fill: bj-accent;
 }
 .machine-icon-bar {
     -fx-arc-height: 6;
@@ -127,7 +128,7 @@
 }
 .reset-vm-button-arrow {
     -fx-stroke-width: 2;
-    -fx-stroke: rgb(140, 140, 140);
+    -fx-stroke: bj-icon;
 }
 
 .test-status-message {
@@ -137,7 +138,7 @@
 /* Class Diagram */
 .class-diagram, .package-target-preview {
     -fx-background-color: class-diagram;
-    -fx-background-radius: 5px;
+    -fx-background-radius: 12px;
 }
 .class-diagram:bj-drawing-extends {
     -fx-background-color: derive(class-diagram, -15%);
@@ -153,24 +154,26 @@
 .package-target-preview {
     -fx-opacity: 0.7;
     -fx-border-width: 0.5;
-    -fx-border-color: black;
+    -fx-border-color: bj-package-edge;
     -fx-border-style: solid outside;
 }
 .class-target, .package-target, .package-target-preview-item, .css-target, .text-target, .externalfile-target {
     -fx-border-width: 1;
-    -fx-border-color: black;
+    -fx-border-color: bj-class-edge;
     -fx-border-style: solid outside; /* Prevents relayout when border gets thicker */
     /* We set this programatically because we vary it when the mouse moves to the bottom corner: */
     /*-fx-cursor: hand; */
-    -fx-border-radius: 5px;
-    -fx-background-radius: 5px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
 }
 .css-target {
     -fx-background-color: css-target;
+    -fx-border-color: bj-icon;
 }
 
 .text-target {
     -fx-background-color: text-target;
+    -fx-border-color: bj-icon;
 }
 
 .externalfile-target {
@@ -186,6 +189,7 @@
 }
 
 .class-target:bj-unittest {
+    -fx-border-color: bj-test-edge;
     -fx-background-color: test-target;
 }
 .class-target:bj-unittest:hover {
@@ -196,34 +200,40 @@
 }
 .class-target-name {
     -fx-border-width: 0 0 1 0;
-    -fx-border-color: black;
+    -fx-border-color: bj-class-line;
+    -fx-padding: 3px 0 3px 0;
+}
+.class-target:bj-unittest .class-target-name {
+    -fx-border-color: bj-test-edge;
 }
 .class-target-name, .package-target-name {
     -fx-font-weight: bold;
     -fx-alignment: center;
     -fx-font-size: 10pt;
+    -fx-text-fill: bj-text;
 }
 .class-target-extra {
     -fx-alignment: center;
     -fx-font-size: 8pt;
 }
 .class-action-inbuilt > .label, .object-action-inbuilt > .label {
-    -fx-text-fill: darkred;
+    -fx-text-fill: action-inbuilt-text;
 }
 .object-action-inbuilt > .label {
     -fx-font-style: italic;
 }
 .package-target, .package-target:bj-resizing, .package-target:bj-resizing:hover {
-    -fx-background-color: rgb(189, 133, 170);
+    -fx-background-color: bj-package-fill;
+    -fx-border-color: bj-package-edge;
 }
 .package-target:hover {
-    -fx-background-color: derive(rgb(189, 133, 170), 25%);
+    -fx-background-color: derive(bj-package-fill, 25%);
 }
 .marquee {
     -fx-stroke-width: 2;
-    -fx-stroke: black;
+    -fx-stroke: bj-accent;
     -fx-stroke-type: outside;
-    -fx-fill: rgba(0, 0, 0, 0.2);
+    -fx-fill: bj-accent-faint;
 }
 .pmf-create-extends-tip {
     -fx-background-color: black;
@@ -237,16 +247,16 @@
 .object-bench.scroll-pane {
     -fx-border-width: 1;
     -fx-border-color: pane-border-color;
-    -fx-border-radius: 5px;
-    -fx-background-radius: 5px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
 }
 .object-bench > .viewport {
     -fx-background-color: object-bench;
-    -fx-background-radius: 5px;
+    -fx-background-radius: 12px;
 }
 .object-bench-panel {
     -fx-background-color: object-bench;
-    -fx-background-radius: 5px;
+    -fx-background-radius: 12px;
     /* Padding so that the fold-out arrow doesn't appear in front of any objects: */
     -fx-padding: 0 12px 0 0;
 }
@@ -254,7 +264,7 @@
     -fx-padding: 5px;
 }
 .object-wrapper-text {
-    -fx-text-fill: white;
+    -fx-text-fill: bj-object-text;
     -fx-text-alignment: center;
 }
 .object-debug-highlight {
@@ -269,36 +279,36 @@
 .codepad {
     -fx-border-width: 1;
     -fx-border-color: pane-border-color;
-    -fx-border-radius: 5px;
+    -fx-border-radius: 12px;
 }
 .codepad-history {
     -fx-min-height: 50;
     -fx-background-color: codepad;
-    -fx-background-radius: 5px;
+    -fx-background-radius: 12px;
     -fx-padding: 2;
 }
 .codepad-history:focused {
-    -fx-background-color: black, codepad;
+    -fx-background-color: bj-accent, codepad;
     -fx-background-insets: 0, 2;
-    -fx-background-radius: 5px, 6px;
+    -fx-background-radius: 12px, 10px;
 }
 
 .codepad-row {
-    -fx-text-fill: black;
+    -fx-text-fill: bj-text;
     -fx-wrap-text: false;
     -fx-background-color: codepad;
-    -fx-background-radius: 5px;
+    -fx-background-radius: 12px;
     -fx-padding: 4px 0px 0px 10px;
 }
 .codepad-history:focused .codepad-row:selected {
-    -fx-background-color: lightblue;
+    -fx-background-color: bj-class-fill;
 }
 .codepad-row:bj-codepad-error {
-    -fx-text-fill: hsb(355, 95%, 50%);
+    -fx-text-fill: bj-error;
 
 }
 .codepad-row:bj-codepad-output {
-    -fx-text-fill: hsb(110, 95%, 45%);
+    -fx-text-fill: bj-condition-text;
 }
 .codepad-row:bj-codepad-error,
 .codepad-row:bj-codepad-output {
@@ -315,12 +325,12 @@
     -fx-background-color: linear-gradient(to bottom, derive(-fx-text-box-border, -10%), -fx-text-box-border),
             linear-gradient(from 0px 0px to 0px 5px, derive(-fx-control-inner-background, -9%), -fx-control-inner-background);
        And here's our translation to use our background colour:*/
-    -fx-background-color: lightgray, codepad-input;
-    -fx-background-radius: 5px, 6px;
+    -fx-background-color: bj-line, codepad-input;
+    -fx-background-radius: 0 0 12px 12px;
 }
 .codepad .text-field:focused {
-    -fx-background-color: black, codepad-input;
-    -fx-background-radius: 5px, 6px;
+    -fx-background-color: bj-accent, codepad-input;
+    -fx-background-radius: 0 0 12px 12px, 0 0 10px 10px;
     -fx-background-insets: 0, 2;
 }
 

@@ -121,6 +121,15 @@ public class ParsedCUNode extends IncrementalParsingNode
     }
 
     /**
+     * Returns whether the source is Java code, so that the conditions of
+     * if, while, etc, can be found by looking at the Java tokens.
+     */
+    public boolean hasJavaConditions()
+    {
+        return true;
+    }
+
+    /**
      * Returns whether this compilation unit handles multiline string
      * highlighting via the parse tree rather than MultilineStringTracker.
      */

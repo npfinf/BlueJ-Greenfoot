@@ -37,10 +37,10 @@
 
 /* Show prompt text even when we are focused: */
 .terminal-input-field {
-    -fx-prompt-text-fill: hsb(0, 0%, 70%);
+    -fx-prompt-text-fill: bj-text-muted;
 }
 
 /* Slightly darker than white to make input field stand out: */
 .terminal, .terminal-error {
-    -fx-background-color: rgb(251, 251, 251);
+    -fx-background-color: bj-surface-dim;
 }

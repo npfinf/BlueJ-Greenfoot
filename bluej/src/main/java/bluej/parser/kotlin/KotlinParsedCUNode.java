@@ -94,6 +94,12 @@ public class KotlinParsedCUNode extends ParsedCUNode
         return ALL_OK;
     }
 
+    @Override
+    public boolean hasJavaConditions()
+    {
+        return false;
+    }
+
     /**
      * Returns {@code true} — Kotlin handles multiline strings via
      * {@link KotlinStringNode} in the parse tree, so

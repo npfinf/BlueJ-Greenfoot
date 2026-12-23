@@ -451,9 +451,9 @@ public abstract class StructuredSlot<SLOT_FRAGMENT extends StructuredSlotFragmen
             topLevel.withContent((fields, ops) -> {
                 // If there's just one field:
                 if (ops.isEmpty() && fields.size() == 1 && fields.get(0) instanceof StructuredSlotField)
-                    ((StructuredSlotField)fields.get(0)).setPromptText(t);
+                    ((StructuredSlotField)fields.get(0)).setWholeSlotPromptText(t);
                 else if (fields.size() > 0)
-                    ((StructuredSlotField)fields.get(0)).setPromptText("");
+                    ((StructuredSlotField)fields.get(0)).setWholeSlotPromptText("");
             });
         };
         // We only act after complete updates:

@@ -30,6 +30,7 @@ import bluej.pkgmgr.PackageEditor;
 import bluej.utility.Debug;
 import bluej.utility.javafx.AbstractOperation;
 import bluej.utility.javafx.JavaFXUtil;
+import bluej.utility.javafx.ThemeColors;
 
 import java.util.List;
 import java.util.Map;
@@ -153,7 +154,7 @@ public abstract class Target
         // We set this here rather than via CSS because we vary it dynamically:
         pane.setCursor(Cursor.HAND);
         JavaFXUtil.addStyleClass(pane, "target");
-        pane.setEffect(new DropShadow(SHADOW_RADIUS, SHADOW_RADIUS/2.0, SHADOW_RADIUS/2.0, javafx.scene.paint.Color.GRAY));
+        pane.setEffect(new DropShadow(SHADOW_RADIUS, SHADOW_RADIUS/2.0, SHADOW_RADIUS/2.0, ThemeColors.get("bj-shadow")));
 
 
 

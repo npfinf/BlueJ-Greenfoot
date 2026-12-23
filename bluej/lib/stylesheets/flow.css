@@ -1,6 +1,6 @@
 .flow-top-bar {
     -fx-padding: 0.75em 1em 0.75em 1em;
-    -fx-background-color: hsb(0, 0%, 50%), rgb(225, 225, 225);
+    -fx-background-color: bj-chrome, bj-surface;
     -fx-background-insets: 0 0 0 0, 0 0 1 0;
 }
 .flow-top-bar-buttons {
@@ -16,31 +16,31 @@
     -fx-cursor: text;
 }
 .flow-margin-line {
-    -fx-stroke: grey;
+    -fx-stroke: bj-chrome;
 }
 .flow-margin-background {
     -fx-background-color: white;
     -fx-cursor: default;
 }
 .margin-and-text-line:bj-margin-uncompiled .flow-margin-background {
-    -fx-background-color: hsb(0, 0%, 75%);
+    -fx-background-color: bj-margin-uncompiled;
 }
 .margin-and-text-line:bj-margin-error .flow-margin-background {
-    -fx-background-color: hsb(0, 70%, 50%);
+    -fx-background-color: bj-error;
 }
 .moe-breakpoint-icon, .moe-step-mark-icon {
     -fx-cursor: default;
 }
 
 .flow-caret {
-    -fx-stroke: red;
+    -fx-stroke: bj-text;
 }
 
 .flow-line-label {
     -fx-alignment: center-right;
     -fx-graphic-text-gap: 0;
     -fx-label-padding: 0 2 0 0;
-    -fx-text-fill: black;
+    -fx-text-fill: bj-text-muted;
     -fx-cursor: default;
 }
 .margin-and-text-line:bj-margin-error .flow-line-label {
@@ -57,6 +57,38 @@
 .text-line .flow-bracket-match {
     -fx-fill: hsb(0, 0%, 70%);
     -fx-stroke: null;
+}
+
+/* The condition of an if, while, do-while or for */
+.text-line .flow-condition {
+    -fx-fill: bj-condition-fill;
+    -fx-stroke: bj-condition-fill;
+    -fx-stroke-width: 3;
+    -fx-stroke-line-join: round;
+}
+/* Shown where such a condition is missing; never part of the source code */
+.text-line .condition-placeholder {
+    -fx-shape: "M8 0 L92 0 L100 10 L92 20 L8 20 L0 10 Z";
+    -fx-background-color: bj-condition-missing-edge, bj-condition-missing-fill;
+    -fx-background-insets: 0, 1.5;
+    -fx-alignment: center;
+    -fx-spacing: 0.18em;
+    -fx-min-width: 2.6em;
+    -fx-pref-width: 2.6em;
+    -fx-max-width: 2.6em;
+    -fx-min-height: 1.1em;
+    -fx-pref-height: 1.1em;
+    -fx-max-height: 1.1em;
+}
+.text-line .condition-placeholder-dot {
+    -fx-background-color: bj-condition-text;
+    -fx-background-radius: 1em;
+    -fx-min-width: 0.2em;
+    -fx-pref-width: 0.2em;
+    -fx-max-width: 0.2em;
+    -fx-min-height: 0.2em;
+    -fx-pref-height: 0.2em;
+    -fx-max-height: 0.2em;
 }
 
 .text-line .flow-ime-input {

@@ -33,6 +33,7 @@ import bluej.debugger.*;
 import bluej.debugmgr.inspector.ObjectBackground;
 import bluej.pkgmgr.PkgMgrFrame;
 import bluej.prefmgr.PrefMgr;
+import bluej.utility.javafx.ThemeColors;
 import threadchecker.OnThread;
 import threadchecker.Tag;
 
@@ -73,6 +74,6 @@ public class ArrayWrapper extends ObjectWrapper
         }
         getChildren().addAll(multipleBackgrounds, label);
         setBackground(null);
-        setEffect(new DropShadow(SHADOW_RADIUS, SHADOW_RADIUS/2.0, SHADOW_RADIUS/2.0, javafx.scene.paint.Color.GRAY));
+        setEffect(new DropShadow(SHADOW_RADIUS, SHADOW_RADIUS/2.0, SHADOW_RADIUS/2.0, ThemeColors.get("bj-shadow")));
     }
 }

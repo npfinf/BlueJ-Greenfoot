@@ -63,3 +63,32 @@
    /*-fx-text-fill: hsb(315, 100%, 55%);*/
    -fx-text-fill: hsb(175, 80%, 50%);
 }
+
+/* Conditions of if, else-if and while */
+.if-header-row .expression-slot-field, .if-header-row .expression-slot-field:bj-transparent,
+.if-header-row .expression-operator, .if-header-row .expression-bracket,
+.while-header-row .expression-slot-field, .while-header-row .expression-slot-field:bj-transparent,
+.while-header-row .expression-operator, .while-header-row .expression-bracket {
+   -fx-background-color: bj-condition-fill;
+   -fx-border-color: transparent;
+   -fx-background-radius: 0;
+}
+.if-header-row .expression-slot-field:focused, .while-header-row .expression-slot-field:focused {
+   -fx-background-color: white;
+   -fx-border-color: bj-condition-missing-edge;
+}
+/* A condition that is still missing, in the shape that Scratch uses for conditions: */
+.if-header-row .expression-slot-field:bj-missing, .while-header-row .expression-slot-field:bj-missing {
+   -fx-shape: "M8 0 L92 0 L100 10 L92 20 L8 20 L0 10 Z";
+   -fx-background-color: bj-condition-missing-edge, bj-condition-missing-fill;
+   -fx-background-insets: 0, 1.5;
+   -fx-border-color: transparent;
+   -fx-prompt-text-fill: bj-condition-text;
+   -fx-font-weight: bold;
+}
+.if-header-row .expression-slot-field:bj-missing:focused, .while-header-row .expression-slot-field:bj-missing:focused {
+   -fx-background-color: bj-condition-missing-edge, white;
+}
+.if-header-row:bj-java-preview .expression-slot-field, .while-header-row:bj-java-preview .expression-slot-field {
+   -fx-background-color: transparent;
+}

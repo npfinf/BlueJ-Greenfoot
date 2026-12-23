@@ -85,7 +85,7 @@ public class WhileFrame extends SingleCanvasFrame
                 return super.backspaceAtStart();
             }
         };
-        paramCondition.setSimplePromptText("condition");
+        paramCondition.setSimplePromptText(FilledExpressionSlot.CONDITION_PROMPT);
         paramCondition.setTargetType("boolean");
         //header.getChildren().add(new Label(" ("));
         setHeaderRow(new SlotLabel("("), paramCondition, new SlotLabel(")"));

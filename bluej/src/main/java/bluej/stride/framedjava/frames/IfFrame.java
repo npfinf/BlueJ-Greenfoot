@@ -73,7 +73,7 @@ public class IfFrame extends SandwichCanvasesFrame
                 return super.backspaceAtStart();
             }
         };
-        ifCondition.setSimplePromptText("condition");
+        ifCondition.setSimplePromptText(FilledExpressionSlot.CONDITION_PROMPT);
         ifCondition.setTargetType("boolean");
         ifCondition.onTextPropertyChange(updateSidebarCurried("if "));
         setHeaderRow(new SlotLabel(" (", "if-bracket-opening"), ifCondition, new SlotLabel(")"));
@@ -182,7 +182,7 @@ public class IfFrame extends SandwichCanvasesFrame
                 return super.backspaceAtStart();
             }
         };
-        elseIfCondition.setSimplePromptText("condition");
+        elseIfCondition.setSimplePromptText(FilledExpressionSlot.CONDITION_PROMPT);
         elseIfCondition.setTargetType("boolean");
 
         if (slots != null) {

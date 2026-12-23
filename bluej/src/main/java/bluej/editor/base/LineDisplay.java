@@ -38,7 +38,6 @@ import javafx.scene.Scene;
 import javafx.scene.shape.Path;
 import javafx.scene.shape.PathElement;
 import javafx.scene.text.Font;
-import javafx.scene.text.HitInfo;
 import javafx.scene.text.Text;
 import threadchecker.OnThread;
 import threadchecker.Tag;
@@ -119,7 +118,7 @@ public class LineDisplay
             Font curFont = line.getChildren().stream().flatMap(n -> n instanceof Text ? Stream.of(((Text)n).getFont()) : Stream.empty()).findFirst().orElse(null);
             if (curFont != null && !curFont.getFamily().equals(PrefMgr.getEditorFontFamily()))
                 return Optional.empty();
-            PathElement[] elements = line.caretShape(posInLine, true);
+            PathElement[] elements = line.getCaretShape(posInLine);
             Path path = new Path(elements);
             Bounds bounds = path.getBoundsInLocal();
             // If the bounds are at left edge but char is not, might not have laid out yet:
@@ -397,7 +396,7 @@ public class LineDisplay
                 if (!isLineVisible(line))
                     return null;
                 MarginAndTextLine node = getVisibleLine(line);
-                Path path = new Path(node.textLine.rangeShape(Math.max(startOffset, document.getLineStart(line)), Math.min(endOffset, document.getLineEnd(line))));
+                Path path = new Path(node.textLine.getRangeShape(Math.max(startOffset, document.getLineStart(line)), Math.min(endOffset, document.getLineEnd(line))));
                 return node.localToParent(node.textLine.localToParent(path.getBoundsInLocal()));
             }).filter(b -> b != null).toArray(Bounds[]::new);
     }
@@ -438,11 +437,7 @@ public class LineDisplay
                 Point2D pointInLocal = new Point2D(localPoint.getX() - currentlyVisibleLine.getLayoutX() - MarginAndTextLine.textLeftEdge(showLeftMargin) + horizScrollProperty.get(), localPoint.getY() - currentlyVisibleLine.getLayoutY());
                 if (pointInLocal.getX() >= 0)
                 {
-                    HitInfo hitInfo = currentlyVisibleLine.textLine.hitTest(pointInLocal);
-                    if (hitInfo != null)
-                    {
-                        return new int[]{i + firstVisibleLineIndex, hitInfo.getInsertionIndex()};
-                    }
+                    return new int[]{i + firstVisibleLineIndex, currentlyVisibleLine.textLine.getColumnAt(pointInLocal)};
                 }
             }
         }

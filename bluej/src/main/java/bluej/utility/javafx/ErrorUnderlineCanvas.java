@@ -177,6 +177,9 @@ public class ErrorUnderlineCanvas
         }
     }
 
+    /** How far below the baseline of the text the error underlines start, in pixels */
+    private static final double UNDERLINE_OFFSET = 2.0;
+
     /** All the hyper links in the canvas (may not actually be drawn, but are being tracked) */
     private final List<HyperlinkInfo> hyperlinks = new ArrayList<>();
     /** All the errors in the canvas (all will be drawn) */
@@ -277,7 +280,7 @@ public class ErrorUnderlineCanvas
                 for (int j = 0; j <= n; j++)
                 {
                     xPoints[j] = start.getX() + j * 2;
-                    yPoints[j] = start.getY() + 3 * (j % 2);
+                    yPoints[j] = start.getY() + UNDERLINE_OFFSET + 3 * (j % 2);
                 }
                 gc.strokePolyline(xPoints, yPoints, n + 1);
             }

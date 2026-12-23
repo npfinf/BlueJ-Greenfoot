@@ -27,9 +27,12 @@ import bluej.utility.javafx.JavaFXUtil;
 import bluej.utility.javafx.ResizableRectangle;
 import com.google.common.collect.Lists;
 import javafx.beans.binding.StringExpression;
+import javafx.geometry.Point2D;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.IndexRange;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.LineTo;
 import javafx.scene.shape.MoveTo;
@@ -68,12 +71,32 @@ public class TextLine extends TextFlow
         FIND_RESULT, BRACKET_MATCH, IME_INPUT;
     }
 
+    /**
+     * Marks a segment (as its custom data) as belonging to the condition of an if, while, etc.
+     */
+    @OnThread(Tag.Any)
+    public static enum ConditionPart
+    {
+        /** The text of the segment is a part of a condition */
+        PRESENT,
+        /** The condition is missing here; the segment has no text and is displayed as a placeholder */
+        MISSING
+    }
+
     private final boolean printing;
     // The selection shape (may be empty and invisible when not in use)
     private final Path selectionShape = new Path();
     private final Path findResultShape = new Path();
     private final Path bracketMatchShape = new Path();
     private final Path imeInputShape = new Path();
+    private final Path conditionShape = new Path();
+    // Column ranges (start inclusive, end exclusive) of the conditions on this line:
+    private final ArrayList<IndexRange> conditionRanges = new ArrayList<>();
+    // The columns, in ascending order, which have a placeholder in front of them.  A placeholder takes up
+    // one position in the TextFlow, so columns differ from positions in the TextFlow after a placeholder.
+    // Thus the methods of TextFlow which deal with positions must not be used directly;
+    // see getCaretShape(), getRangeShape() and getColumnAt()
+    private final ArrayList<Integer> placeholderColumns = new ArrayList<>();
     private final Path errorUnderlineShape = new Path();
     // Ranges are column locations relative to start of line, 0 is beginning.
     private final ArrayList<IndexRange> errorLocations = new ArrayList<>();
@@ -95,10 +118,12 @@ public class TextLine extends TextFlow
         bracketMatchShape.setManaged(false);
         imeInputShape.getStyleClass().add("flow-ime-input");
         imeInputShape.setManaged(false);
+        conditionShape.getStyleClass().add("flow-condition");
+        conditionShape.setManaged(false);
         errorUnderlineShape.setStroke(Color.RED);
         errorUnderlineShape.setFill(null);
         errorUnderlineShape.setManaged(false);
-        getChildren().setAll(bracketMatchShape, findResultShape, selectionShape, imeInputShape, errorUnderlineShape);
+        getChildren().setAll(conditionShape, bracketMatchShape, findResultShape, selectionShape, imeInputShape, errorUnderlineShape);
         clip = new ResizableRectangle();
         clip.widthProperty().bind(widthProperty());
         clip.heightProperty().bind(heightProperty());
@@ -110,6 +135,10 @@ public class TextLine extends TextFlow
     protected void layoutChildren()
     {
         super.layoutChildren();
+        if (!conditionRanges.isEmpty())
+        {
+            conditionShape.getElements().setAll(conditionRanges.stream().flatMap(r -> Arrays.stream(getRangeShape(r.getStart(), r.getEnd()))).toArray(PathElement[]::new));
+        }
         // Also do unmanaged BackgroundItem:
         for (Node child : getChildren())
         {
@@ -152,7 +181,7 @@ public class TextLine extends TextFlow
     public void showSelection(int start, int end, boolean extendToRight)
     {
         runOnceLaidOut(() -> {
-            selectionShape.getElements().setAll(extendShape(extendToRight, rangeShape(start, end)));
+            selectionShape.getElements().setAll(extendShape(extendToRight, getRangeShape(start, end)));
             selectionShape.setVisible(true);
         });
     }
@@ -240,9 +269,24 @@ public class TextLine extends TextFlow
         // rather than manipulate getChildren as we go along:
         ArrayList<Node> children = new ArrayList<>(backgroundNodes.size() + 3 + text.size() + 1);
         children.addAll(backgroundNodes);
-        children.addAll(List.of(bracketMatchShape, findResultShape, selectionShape, imeInputShape));
+        children.addAll(List.of(conditionShape, bracketMatchShape, findResultShape, selectionShape, imeInputShape));
+        conditionRanges.clear();
+        placeholderColumns.clear();
+        conditionShape.getElements().clear();
+        int column = 0;
         for (StyledSegment styledSegment : text)
         {
+            if (styledSegment.customData == ConditionPart.MISSING)
+            {
+                placeholderColumns.add(column);
+                children.add(makePlaceholder(fontCSS));
+                continue;
+            }
+            if (styledSegment.customData == ConditionPart.PRESENT)
+            {
+                conditionRanges.add(new IndexRange(column, column + styledSegment.text.length()));
+            }
+            column += styledSegment.text.length();
             Text t = new Text(styledSegment.text.replace('\u0000', '\u2400'));
             t.setStyle(fontCSS.getValue());
             t.getStyleClass().add("editor-text");
@@ -254,13 +298,87 @@ public class TextLine extends TextFlow
         latestContent = new ArrayList<>(text);
     }
 
+    /**
+     * Makes the item which is displayed in place of a missing condition.  Its looks are defined by CSS.
+     */
+    private static Node makePlaceholder(StringExpression fontCSS)
+    {
+        HBox placeholder = new HBox()
+        {
+            @Override
+            @OnThread(value = Tag.FX, ignoreParent = true)
+            public double getBaselineOffset()
+            {
+                // Without this, the bottom edge would be aligned with the baseline of the text,
+                // and the line would get higher:
+                return prefHeight(-1) * 0.8;
+            }
+        };
+        placeholder.getStyleClass().add("condition-placeholder");
+        placeholder.setStyle(fontCSS.getValue());
+        for (int i = 0; i < 3; i++)
+        {
+            Region dot = new Region();
+            dot.getStyleClass().add("condition-placeholder-dot");
+            placeholder.getChildren().add(dot);
+        }
+        return placeholder;
+    }
+
+    /**
+     * Gets the shape of the caret in front of the given column.
+     */
+    public PathElement[] getCaretShape(int column)
+    {
+        return caretShape(getFlowPosition(column, false), true);
+    }
+
+    /**
+     * Gets the shape around the text from start column (inclusive) to end column (exclusive).
+     */
+    public PathElement[] getRangeShape(int startColumn, int endColumn)
+    {
+        // A placeholder at the edge of the range does not belong to the range:
+        return rangeShape(getFlowPosition(startColumn, startColumn < endColumn), getFlowPosition(endColumn, false));
+    }
+
+    /**
+     * Gets the column at which the caret should be placed for a click at the given point, which
+     * is relative to this line.
+     */
+    public int getColumnAt(Point2D point)
+    {
+        int position = hitTest(point).getInsertionIndex();
+        int column = position;
+        for (int i = 0; i < placeholderColumns.size(); i++)
+        {
+            // There are i other placeholders before this one:
+            if (position > placeholderColumns.get(i) + i)
+            {
+                column -= 1;
+            }
+        }
+        return column;
+    }
+
+    /**
+     * Converts a column to a position in the TextFlow.
+     *
+     * @param afterPlaceholder If there is a placeholder in front of the column, whether to give
+     *                         the position after the placeholder rather than before it
+     */
+    private int getFlowPosition(int column, boolean afterPlaceholder)
+    {
+        return column + (int)placeholderColumns.stream().filter(p -> p < column || (afterPlaceholder && p == column)).count();
+    }
+
     public void showError(int startColumn, int endColumn)
     {
         errorLocations.add(new IndexRange(startColumn, endColumn));
         runOnceLaidOut(() -> {
             // Note: it is possible between the call and the lay out that the errorLocations
             // change.  That's fine, we just use the latest one (which may be empty):
-            errorUnderlineShape.getElements().setAll(errorLocations.stream().flatMap(r -> makeSquiggle(rangeShape(r.getStart(), r.getEnd())).stream()).collect(Collectors.toList()));
+            errorUnderlineShape.getElements().setAll(errorLocations.stream().flatMap(r -> makeSquiggle(getRangeShape(r.getStart(), r.getEnd())).stream()).collect(Collectors.toList()));
             errorUnderlineShape.setVisible(!errorUnderlineShape.getElements().isEmpty());
         });
     }
@@ -276,7 +394,7 @@ public class TextLine extends TextFlow
                 case BRACKET_MATCH -> this.bracketMatchShape;
                 case IME_INPUT -> this.imeInputShape;
             };
-            shape.getElements().setAll(positions.stream().flatMap(p -> Arrays.stream(rangeShape(p[0], p[1]))).toArray(PathElement[]::new));
+            shape.getElements().setAll(positions.stream().flatMap(p -> Arrays.stream(getRangeShape(p[0], p[1]))).toArray(PathElement[]::new));
             shape.setVisible(!shape.getElements().isEmpty());
         });
     }
@@ -352,8 +470,8 @@ public class TextLine extends TextFlow
             }
         }
 
-        int selectionIndex = getChildren().indexOf(bracketMatchShape);
-        getChildren().remove(0, selectionIndex);
+        int firstShapeIndex = getChildren().indexOf(conditionShape);
+        getChildren().remove(0, firstShapeIndex);
         getChildren().addAll(0, backgroundNodes);
         requestLayout();
     }

@@ -2,10 +2,10 @@
 .root {
     -fx-font-family: "Source Sans Pro";
 
-    class-frame: hsb(103, 8%, 78%);
-    class-frame-java: hsb(103, 4%, 85%);
-    class-comment-focus: hsb(103, 8%, 85%);
-    class-comment-text: hsb(103, 50%, 50%);
+    class-frame: bj-class-fill;
+    class-frame-java: bj-class-fill-light;
+    class-comment-focus: bj-class-fill-light;
+    class-comment-text: bj-class-text;
 
     /* Old colours for Interface can be fetched from the repo history */
     interface-frame: class-frame;
@@ -14,40 +14,40 @@
     interface-comment-text: class-comment-text;
 
 
-    triangle-label: hsb(103, 70%, 30%);
+    triangle-label: bj-accent-strong;
 
     class-var-frame: derive(class-frame, +25%);
     interface-var-frame: derive(interface-frame, +25%);
 
-    if-frame: hsb(240, 2%, 90%);
-    if-frame-java: hsb(240, 1%, 95%);
-    if-border: derive(if-frame, -25%);
+    if-frame: bj-selection-fill;
+    if-frame-java: derive(if-frame, 50%);
+    if-border: derive(if-frame, -10%);
     if-border-java: derive(if-frame-java, -10%);
-    if-sidelabel: hsb(240, 20%, 80%);
+    if-sidelabel: bj-selection-text;
     
-    while-frame: hsb(357, 7%, 90%);
-    while-frame-java: hsb(357, 3%, 95%);
-    while-border: derive(while-frame, -25%);
+    while-frame: bj-loop-fill;
+    while-frame-java: derive(while-frame, 50%);
+    while-border: derive(while-frame, -10%);
     while-border-java: derive(while-frame-java, -10%);
-    while-sidelabel: hsb(357, 15%, 76%);
+    while-sidelabel: bj-loop-text;
     
-    foreach-frame: hsb(21, 10%, 90%);
-    foreach-frame-java: hsb(21, 5%, 95%);
-    foreach-border: derive(foreach-frame, -25%);
+    foreach-frame: bj-loop-fill;
+    foreach-frame-java: derive(foreach-frame, 50%);
+    foreach-border: derive(foreach-frame, -10%);
     foreach-border-java: derive(foreach-frame-java, -10%);
-    foreach-sidelabel: hsb(21, 15%, 70%);
+    foreach-sidelabel: bj-loop-text;
     
-    try-frame: hsb(189, 10%, 87%);
-    try-frame-java: hsb(189, 5%, 95%);
-    try-border: derive(try-frame, -25%);
+    try-frame: bj-object-fill;
+    try-frame-java: derive(try-frame, 50%);
+    try-border: derive(try-frame, -10%);
     try-border-java: derive(try-frame-java, -10%);
-    try-sidelabel: hsb(189, 20%, 75%);
+    try-sidelabel: bj-object-text;
     
-    switch-frame: hsb(56, 15%, 90%);
-    switch-frame-java: hsb(56, 5%, 95%);
-    switch-border: derive(switch-frame, -25%);
+    switch-frame: bj-selection-fill;
+    switch-frame-java: derive(switch-frame, 50%);
+    switch-border: derive(switch-frame, -10%);
     switch-border-java: derive(switch-frame-java, -10%);
-    switch-sidelabel: hsb(56, 15%, 70%);
+    switch-sidelabel: bj-selection-text;
     
     breakpoint-frame: hsb(0, 60%, 30%);
     breakpoint-text: white;
@@ -55,21 +55,29 @@
     debug-info-highlight: rgb(230, 115, 0);
     debug-info-text: white;
         
-    method-frame: hsb(60, 15%, 93%);
-    method-frame-java: hsb(60, 8%, 95%);
-    method-border: derive(method-frame, -25%);
+    method-frame: bj-method-fill;
+    method-frame-java: derive(method-frame, 50%);
+    method-border: derive(method-frame, -10%);
     method-border-java: derive(method-frame-java, -10%);
-    method-comment-focus: hsb(60, 4%, 98%);
-    method-comment-text: hsb(60, 80%, 59%);
-    method-comment-prompt: hsb(60, 25%, 85%);
+    method-comment-focus: bj-method-fill-light;
+    method-comment-text: bj-method-text;
+    method-comment-prompt: derive(bj-method-text, 60%);
     method-header: derive(method-frame, 0%); /* old bump: linear-gradient(to bottom, derive(method-frame, +25%) 5%, method-frame 33%, method-frame 66%, derive(method-frame, -15%) 100%); */
     method-header-pinned: derive(method-frame, 0%);
 
+    /* The strip at the left-hand side of the blocks */
+    if-edge: bj-selection-edge;
+    switch-edge: bj-selection-edge;
+    while-edge: bj-loop-edge;
+    foreach-edge: bj-loop-edge;
+    try-edge: bj-object-edge;
+    method-edge: bj-method-edge;
+
     frame-canvas-empty: hsb(0, 0%, 100%);
-    frame-canvas-non-empty: hsb(42, 5%, 97%);
-    frame:  hsb(42, 5%, 97%);              /* default frame colour */
-    frame-border: hsb(42, 5%, 97%);        /* default frame border (none, same as bg) */
-    frame-canvas-border: rgb(180,180,180); /* border for frame slots in frames */
+    frame-canvas-non-empty: bj-surface;
+    frame:  bj-surface;              /* default frame colour */
+    frame-border: bj-surface;        /* default frame border (none, same as bg) */
+    frame-canvas-border: transparent; /* border for frame slots in frames */
     frame-canvas-border-java: rgb(210,210,210);
     frame-stack-border: hsb(10, 80%, 40%);
     frame-drag-border: hsb(0, 0%, 40%);
@@ -82,8 +90,8 @@
 .frame {
     -fx-background-color: frame;
     -fx-border-color: frame-border;
-    -fx-border-radius: 5;
-    -fx-background-radius: 5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
     -fx-border-width: 1;
     -fx-border-style: solid inside;
     -fx-padding: 0 0 0 0;
@@ -106,8 +114,8 @@
    during animations, we do not set the -fx properties directly, and instead use a
    -bj proxy instead. */
 .frame-canvas {
-    -bj-border-radius: 5;
-    -bj-background-radius: 5;
+    -bj-border-radius: 8;
+    -bj-background-radius: 8;
     -bj-border-color: frame-canvas-border;
     -bj-border-width: 1;
     -bj-curly-bracket-height: 1em;
@@ -341,7 +349,8 @@
 }
 
 .caption {
-    -fx-label-padding: 1 0 0 0;
+    -fx-font-weight: bold;
+    -fx-label-padding: 1 0.15em 0 0;
 }
 
 
@@ -552,22 +561,31 @@
 
 
 /* Link blocks to defined colours: */
-.if-frame, .debug-info-surround:bj-if-debug { -fx-background-color: if-frame; -fx-border-color: if-border; }
+.if-frame, .while-frame, .foreach-frame, .try-frame, .switch-frame, .method-frame {
+    /* The first background shows as a strip at the left-hand side: */
+    -fx-background-insets: 0, 0 0 0 5;
+    -fx-background-radius: 10, 5 10 10 5;
+    -fx-border-color: transparent;
+    -fx-border-radius: 10;
+}
+.debug-info-surround:bj-if-debug { -fx-background-color: if-frame; -fx-border-color: if-border; }
+.if-frame { -fx-background-color: if-edge, if-frame; }
 .if-frame:bj-java-preview { -fx-background-color: if-frame-java; -fx-border-color: if-border-java; }
 .if-sidelabel { -fx-text-fill: if-sidelabel; }
 .if-sidelabel:bj-java-preview {-fx-text-fill: if-frame-java; }
 
-.try-frame { -fx-background-color: try-frame; -fx-border-color: try-border; }
+.try-frame { -fx-background-color: try-edge, try-frame; }
 .try-frame:bj-java-preview { -fx-background-color: try-frame-java; -fx-border-color: try-border-java; }
 .try-sidelabel, .catch-sidelabel { -fx-text-fill: try-sidelabel; }
 .try-sidelabel:bj-java-preview, .catch-sidelabel:bj-java-preview { -fx-text-fill: try-frame-java; }
 
-.while-frame, .debug-info-surround:bj-while-debug { -fx-background-color: while-frame; -fx-border-color: while-border; }
+.debug-info-surround:bj-while-debug { -fx-background-color: while-frame; -fx-border-color: while-border; }
+.while-frame { -fx-background-color: while-edge, while-frame; }
 .while-frame:bj-java-preview { -fx-background-color: while-frame-java; -fx-border-color: while-border-java; }
 .while-sidelabel { -fx-text-fill: while-sidelabel; }
 .while-sidelabel:bj-java-preview {-fx-text-fill: while-frame-java; }
 
-.switch-frame{ -fx-background-color: switch-frame; -fx-border-color: switch-border; }
+.switch-frame { -fx-background-color: switch-edge, switch-frame; }
 .switch-frame:bj-java-preview { -fx-background-color: switch-frame-java; -fx-border-color: switch-border-java; }
 .switch-frame-canvas:bj-non-empty, .try-catch-frame-canvas:bj-non-empty,
   .switch-frame-canvas:bj-non-empty:bj-java-preview, .try-catch-frame-canvas:bj-non-empty:bj-java-preview {
@@ -580,7 +598,7 @@
  }
 .case-sidelabel { -fx-text-fill: transparent; }
 
-.foreach-frame{ -fx-background-color: foreach-frame; -fx-border-color: foreach-border; }
+.foreach-frame { -fx-background-color: foreach-edge, foreach-frame; }
 .foreach-frame:bj-java-preview { -fx-background-color: foreach-frame-java; -fx-border-color: foreach-border-java; }
 .foreach-sidelabel { -fx-text-fill: foreach-sidelabel; }
 .foreach-sidelabel:bj-java-preview { -fx-text-fill: foreach-frame-java; }
@@ -774,8 +792,10 @@
 }
 
 .method-frame {
-    -fx-background-color: method-frame;
-    -fx-border-color: method-border;
+    /* The first three backgrounds make a soft shadow.  This is much cheaper than an effect for long methods. */
+    -fx-background-color: bj-shadow-layer, bj-shadow-layer, bj-shadow-layer, method-edge, method-frame;
+    -fx-background-insets: 2 -1 -4 -1, 2 0 -3 0, 2 0 -2 0, 0, 0 0 0 5;
+    -fx-background-radius: 12, 11, 10, 10, 5 10 10 5;
 }
 .method-frame:bj-java-preview {
     -fx-background-color: method-frame-java;

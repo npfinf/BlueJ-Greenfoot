@@ -40,6 +40,7 @@ import bluej.utility.DialogManager;
 import bluej.utility.Utility;
 import bluej.utility.javafx.FXPlatformRunnable;
 import bluej.utility.javafx.JavaFXUtil;
+import bluej.utility.javafx.ThemeColors;
 import bluej.utility.javafx.ResizableCanvas;
 import bluej.views.CallableView;
 import javafx.beans.property.BooleanProperty;
@@ -58,7 +59,6 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 import threadchecker.OnThread;
@@ -629,7 +629,7 @@ public final class PackageEditor extends StackPane
 
         for (ExtendsDepInfo d : extendsLines)
         {
-            g.setStroke(d.creating ? Color.BLUE : Color.BLACK);
+            g.setStroke(ThemeColors.get(d.creating ? "bj-accent" : "bj-diagram-line"));
             g.setLineWidth(d.selected ? 3.0 : 1.0);
             Dependency.Line line = d.line;
             double fromY = line.from.getY();
@@ -675,7 +675,7 @@ public final class PackageEditor extends StackPane
             double dst_x = d.getDestX();
             double dst_y = d.getDestY();
 
-            g.setStroke(Color.BLACK);
+            g.setStroke(ThemeColors.get("bj-diagram-line"));
             // Draw the end arrow
             int delta_x = d.isEndLeft() ? -10 : 10;
 

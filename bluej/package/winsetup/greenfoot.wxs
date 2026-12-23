@@ -5,7 +5,7 @@
      If you get a build failure here with a message about ${greenfoot-3.1.0} or similar not being a legal
       guid value, then it is because you failed to make a new GUID for this version: see the
       update-version-number task in ant for details on what to do. -->
-<Product Version='3.9.0' Id='8e4a1bf9-8dd3-4b56-b8cf-8e1efb4f52e6'
+<Product Version='4.0.0' Id='03f4b203-1dd7-4f8e-bd74-91fb06087d80'
     Name='Greenfoot' UpgradeCode='3ec7b829-9e53-4132-b2bf-fb7d4c08aebc'
     Language='1033' Codepage='1252' Manufacturer='Greenfoot Team'>
     
@@ -25,7 +25,7 @@
         <!-- The "Maximum=" line is matched by a regex in the build file, so it is important that it be kept as-is. -->
         <UpgradeVersion
             Minimum="3.0.2"
-            Maximum="3.9.0"
+            Maximum="4.0.0"
             IncludeMaximum="no"
             Property="OLD_VERSION_DETECTED"
             />
@@ -34,7 +34,7 @@
     <Property Id="ALLUSERS" Secure="yes" />
     
     <Property Id="SOFTWARE" Value="Greenfoot"/>
-    <Property Id="SOFTWAREVERSION" Value="3.9.0"/>
+    <Property Id="SOFTWAREVERSION" Value="4.0.0"/>
     <Property Id="SOFTWAREPROJECTEXT" Value="greenfoot"/>
     <Property Id="SOFTWAREARCHIVEEXT" Value="gfar"/>
     <!-- Define all the necessary GUIDs here, to make sure they are different from BlueJ -->

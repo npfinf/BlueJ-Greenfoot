@@ -22,17 +22,11 @@
 package bluej.debugmgr.inspector;
 
 import javafx.beans.value.ObservableDoubleValue;
-import javafx.beans.value.ObservableValue;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.paint.Color;
-import javafx.scene.paint.CycleMethod;
-import javafx.scene.paint.LinearGradient;
-import javafx.scene.paint.Paint;
-import javafx.scene.paint.Stop;
-import javafx.scene.shape.Rectangle;
 
 import bluej.utility.javafx.JavaFXUtil;
 import bluej.utility.javafx.ResizableCanvas;
+import bluej.utility.javafx.ThemeColors;
 import threadchecker.OnThread;
 import threadchecker.Tag;
 
@@ -62,8 +56,7 @@ public class ObjectBackground extends ResizableCanvas
 
         gc.clearRect(0, 0, w, h);
 
-        final Paint fill = new javafx.scene.paint.Color(227.0 / 255.0, 71.0 / 255.0, 71.0 / 255.0, 1.0);
-        gc.setFill(fill);
+        gc.setFill(ThemeColors.get("bj-object-fill"));
         double l = lineWidth.get();
         // To make sure the line is visible on the canvas and not truncated, we move the coordinates by the
         // line width amount away from the edge.  Remember that these methods take width and height, so the
@@ -72,7 +65,7 @@ public class ObjectBackground extends ResizableCanvas
         // Need a slightly increased corner size for the fill so that it doesn't show up outside the stroke:
         gc.fillRoundRect(l, l, w-2*l, h-2*l, cornerSize*1.1, cornerSize*1.1);
 
-        gc.setStroke(Color.BLACK);
+        gc.setStroke(ThemeColors.get("bj-object-edge"));
         gc.setLineWidth(l);
         gc.strokeRoundRect(l, l, w-2*l, h-2*l, cornerSize, cornerSize);
     }

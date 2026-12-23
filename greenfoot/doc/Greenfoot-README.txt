@@ -1,4 +1,4 @@
-Greenfoot version: 3.9.0
+Greenfoot version: 4.0.0
 
 Information about Greenfoot
 -----------------------

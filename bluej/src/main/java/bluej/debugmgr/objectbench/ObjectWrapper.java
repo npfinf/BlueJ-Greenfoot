@@ -79,6 +79,7 @@ import bluej.utility.JavaNames;
 import bluej.utility.JavaReflective;
 import bluej.utility.javafx.FXPlatformRunnable;
 import bluej.utility.javafx.JavaFXUtil;
+import bluej.utility.javafx.ThemeColors;
 import bluej.views.ConstructorView;
 import bluej.views.MethodView;
 import bluej.views.View;
@@ -252,7 +253,7 @@ public class ObjectWrapper extends StackPane implements InvokeListener, NamedVal
         highlight.widthProperty().bind(widthProperty());
         highlight.heightProperty().bind(heightProperty());
         setBackground(null);
-        setEffect(new DropShadow(SHADOW_RADIUS, SHADOW_RADIUS/2.0, SHADOW_RADIUS/2.0, javafx.scene.paint.Color.GRAY));
+        setEffect(new DropShadow(SHADOW_RADIUS, SHADOW_RADIUS/2.0, SHADOW_RADIUS/2.0, ThemeColors.get("bj-shadow")));
     }
 
     @OnThread(Tag.Any)

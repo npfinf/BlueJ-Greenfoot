@@ -34,6 +34,11 @@ import java.util.List;
 
 public class FilledExpressionSlot extends ExpressionSlot<FilledExpressionSlotFragment>
 {
+    /**
+     * The prompt for a missing condition.  The spaces (en spaces) at either end keep the text clear of the
+     * pointed ends of the shape which editor-expression.css defines for it.
+     */
+    public static final String CONDITION_PROMPT = "\u2002condition \u2026\u2002";
     public static final List<Hint> CONDITION_HINTS = Arrays.asList(
         new Hint("isAtEdge()", "Is at the edge of the world"),
         new Hint("isTouching(Crab.class)", "Is touching a Crab actor"),

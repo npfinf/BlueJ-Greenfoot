@@ -706,7 +706,7 @@ public class FlowEditorPane extends BaseEditorPane implements JavaSyntaxView.Dis
         if (lineDisplay.isLineVisible(lineIndex))
         {
             TextLine line = lineDisplay.getVisibleLine(lineIndex).textLine;
-            PathElement[] elements = line.caretShape(position - document.getLineStart(lineIndex), true);
+            PathElement[] elements = line.getCaretShape(position - document.getLineStart(lineIndex));
             Path path = new Path(elements);
             Bounds bounds = line.localToScreen(path.getBoundsInLocal());
             return Optional.of(bounds);
