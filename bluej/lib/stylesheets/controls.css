@@ -1,0 +1,90 @@
+/* Look of the standard controls (buttons, menus, fields, scroll bars) in all windows.
+   Colours are defined in theme.css. */
+.root {
+    -fx-base: bj-window;
+    -fx-accent: bj-accent;
+    -fx-focus-color: bj-accent;
+    -fx-faint-focus-color: bj-accent-faint;
+    -fx-selection-bar: bj-class-fill;
+    -fx-selection-bar-text: bj-text;
+}
+
+.button, .combo-box, .choice-box {
+    -fx-background-color: bj-control-border, bj-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-text-fill: bj-text;
+}
+.button {
+    -fx-padding: 0.4em 0.8em 0.4em 0.8em;
+}
+.button:hover, .combo-box:hover, .choice-box:hover {
+    -fx-background-color: bj-accent, bj-accent-hover;
+}
+.button:focused, .combo-box:focused, .choice-box:focused {
+    -fx-background-color: bj-accent, bj-surface;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 8, 6;
+}
+.button:armed {
+    -fx-background-color: bj-accent, bj-class-fill;
+}
+.button:default {
+    -fx-background-color: bj-accent-strong, bj-accent-strong;
+    -fx-text-fill: white;
+}
+.button:default:hover {
+    -fx-background-color: bj-accent-strong, derive(bj-accent-strong, -15%);
+}
+.button:default:focused {
+    -fx-background-color: bj-accent, bj-accent-strong;
+}
+
+.toggle-button {
+    -fx-background-color: bj-control-border, bj-surface;
+    -fx-background-insets: 0, 1;
+    -fx-text-fill: bj-text;
+}
+.toggle-button:hover {
+    -fx-background-color: bj-control-border, bj-accent-hover;
+}
+.toggle-button:selected, .toggle-button:selected:hover {
+    -fx-background-color: bj-accent, bj-class-fill;
+}
+.toggle-button:focused, .toggle-button:selected:focused {
+    -fx-background-color: bj-accent-strong, bj-class-fill;
+    -fx-background-insets: 0, 2;
+}
+
+.menu-bar {
+    -fx-background-color: bj-chrome, bj-surface;
+    -fx-background-insets: 0, 0 0 1 0;
+}
+.context-menu {
+    -fx-background-color: bj-control-border, bj-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 10, 9;
+    -fx-padding: 6;
+}
+.menu-item {
+    -fx-background-radius: 6;
+    -fx-padding: 0.35em 0.75em 0.35em 0.75em;
+}
+.menu-item:focused {
+    -fx-background-color: bj-class-fill;
+}
+.menu-item:focused > .label {
+    -fx-text-fill: bj-text;
+}
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+.scroll-bar > .thumb {
+    -fx-background-color: bj-control-border;
+    -fx-background-insets: 2;
+    -fx-background-radius: 6;
+}
+.scroll-bar > .thumb:hover, .scroll-bar > .thumb:pressed {
+    -fx-background-color: bj-icon;
+}

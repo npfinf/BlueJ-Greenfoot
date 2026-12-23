@@ -1,0 +1,73 @@
+/* Central colour palette of the user interface.
+   Other stylesheets refer to these names instead of using colour values directly.
+   Java code can read them, too: see bluej.utility.javafx.ThemeColors.  For that reason
+   each colour must be on its own line, in the form name: #rrggbb; or name: #rrggbbaa;
+
+   The colours for code follow the block categories of Scratch: the "edge" colours
+   are the original Scratch colours, the "fill" colours are pastel versions. */
+.root {
+    /* Surfaces and text */
+    bj-window: #F2F5FA;
+    bj-surface: #FFFFFF;
+    bj-surface-dim: #F7F9FC;
+    bj-line: #D5DDEA;
+    bj-control-border: #C9D3E4;
+    bj-chrome: #E1E7F1;
+    bj-margin-uncompiled: #DDE4EF;
+    bj-text: #2B3A55;
+    bj-text-muted: #56647D;
+    bj-icon: #6B7A94;
+    bj-shadow: #3C508238;
+    bj-shadow-layer: #3C508216;
+
+    /* Accent */
+    bj-accent: #4C97FF;
+    bj-accent-strong: #1F63C6;
+    bj-accent-hover: #EDF4FF;
+    bj-accent-faint: #4C97FF33;
+    bj-error: #C9304A;
+
+    /* Classes: Scratch "Motion" */
+    bj-class-fill: #DCE9FF;
+    bj-class-fill-light: #EDF4FF;
+    bj-class-line: #A9CBFF;
+    bj-class-edge: #4C97FF;
+    bj-class-text: #2A4FA3;
+    /* Methods and constructors: Scratch "My Blocks" */
+    bj-method-fill: #FFDDE3;
+    bj-method-fill-light: #FFF4F6;
+    bj-method-edge: #FF6680;
+    bj-method-text: #8A2F45;
+    /* Loops: Scratch "Control" */
+    bj-loop-fill: #FFE3B8;
+    bj-loop-edge: #FFAB19;
+    bj-loop-text: #85500A;
+    /* Selection: Scratch "Events", so that it differs from loops when nested */
+    bj-selection-fill: #FFF4C7;
+    bj-selection-edge: #FFBF00;
+    bj-selection-text: #7A5C00;
+    /* Objects and try: Scratch "Looks" */
+    bj-object-fill: #E3D6FF;
+    bj-object-fill-light: #EEE6FF;
+    bj-object-edge: #9966FF;
+    bj-object-text: #3B2473;
+    /* Conditions: Scratch "Operators" */
+    bj-condition-fill: #CDEFCD;
+    bj-condition-missing-fill: #A6E3A6;
+    bj-condition-missing-edge: #3E9A3E;
+    bj-condition-text: #1F5A1F;
+    /* Unit tests: Scratch "Operators" */
+    bj-test-fill: #D5F0D5;
+    bj-test-edge: #59C059;
+    /* Packages: Scratch "Sound" */
+    bj-package-fill: #F6DDF6;
+    bj-package-edge: #CF63CF;
+    /* Other files in the diagram */
+    bj-file-fill: #E3E8F0;
+    bj-external-fill: #D6EEF8;
+
+    /* Class diagram; only used from Java code */
+    bj-diagram-line: #3A4A66;
+    bj-stripe-uncompiled: #4C97FF59;
+    bj-stripe-error: #D9304F99;
+}
